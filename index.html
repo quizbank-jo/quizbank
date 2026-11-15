@@ -6,6 +6,47 @@
 <meta name="theme-color" content="#0d1117">
 <title>بنك الأسئلة</title>
 <style>
+/* ===== Ad Slots ===== */
+.ad-slot {
+  background: var(--surface);
+  border: 1.5px dashed var(--border2);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 24px auto;
+  max-width: 620px;
+  text-align: center;
+  position: relative;
+  transition: .2s;
+}
+.ad-slot:hover { border-color: var(--accent); }
+.ad-label {
+  font-size: 10px;
+  color: var(--dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  font-weight: 800;
+  display: block;
+  opacity: 0.7;
+}
+.ad-content {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+}
+.ad-content img {
+  max-width: 100%;
+  max-height: 120px;
+  border-radius: 8px;
+  display: block;
+}
+/* ===== Donate Button & Modal ===== */
+.donate-btn{background:rgba(210,153,34,.12);border:1px solid rgba(210,153,34,.45);color:var(--warn);cursor:pointer;font-size:11.5px;font-weight:800;padding:4px 12px;border-radius:9px;margin-inline-start:8px;transition:.15s;font-family:inherit;display:inline-flex;align-items:center;gap:4px;vertical-align:1px}
+.donate-btn:hover{background:rgba(210,153,34,.25);color:#fff;border-color:var(--warn)}
 :root{
   --bg:#0d1117;--surface:#161b22;--surface2:#21262d;--surface3:#30363d;
   --border:#30363d;--border2:#3d444d;
@@ -445,10 +486,21 @@ body:not(.dev-mode) .subject-actions{display:none !important}
     <h1 class="subject-title">📚 بنك الأسئلة</h1>
     <p class="subject-sub">اختر المادة</p>
     <div class="subject-grid" id="subjectGrid"></div>
+    <!-- AD SLOT: MAIN MENU -->
+    <div class="ad-slot" id="mainMenuAd">
+      <span class="ad-label">مساحة إعلانية</span>
+      <div class="ad-content">
+        <!-- ضع صورة الإعلان أو النص هنا لاحقاً -->
+        مكان مخصص لشعار أو رابط لمركز تعليمي / مكتبة
+      </div>
+    </div>
+
     <div class="subject-add-wrap">
       <button class="btn primary" id="btnAddSubject">＋ إضافة مادة جديدة</button>
     </div>
-<div class="subject-footer"><span id="subjectFooterText">💾 كل مادة تُحفظ بشكل منفصل في متصفحك</span></div>
+<div class="subject-footer">
+  <a href="https://ko-fi.com/quizbankjo" target="_blank" class="donate-btn" style="text-decoration:none;">☕ ادعم التطبيق</a>
+</div>
   </div>
 </div>
 
@@ -770,8 +822,6 @@ body:not(.dev-mode) .subject-actions{display:none !important}
   <button class="btn sm" id="btnClearSelection">إلغاء</button>
   <button class="btn primary sm" id="btnPlaySelected">▶ العب المختار</button>
 </div>
-
-<div id="toast" class="toast"></div>
 <script>
 const $ = id => document.getElementById(id);
 const ARABIC_LETTERS = ['أ','ب','ج','د','هـ','و','ز','ح'];
@@ -2518,10 +2568,20 @@ function renderResults(){
       <div class="score-pct">${pct}%</div>
       <div class="score-meta">الوقت: ${fmtTime(quiz.elapsed)}</div>
     </div>
-    <div class="dist-card">
+      <div class="dist-card">
       <div class="dist-title">توزيع الأسئلة في هذه الجلسة</div>
       <div class="dist-grid" style="grid-template-columns:repeat(auto-fit,minmax(60px,1fr))">${distCells.join('')}</div>
     </div>
+
+    <!-- AD SLOT: RESULTS SCREEN -->
+    <div class="ad-slot">
+      <span class="ad-label">برعاية</span>
+      <div class="ad-content">
+        <!-- ضع إعلانك هنا لاحقاً -->
+        مساحة متاحة للرعاية (تواصل معنا)
+      </div>
+    </div>
+    
     <div class="result-actions">
       <button class="btn" id="btnRetryWrong">أعد الأسئلة الخاطئة فقط</button>
       <button class="btn" id="btnBackToEditor">${isDevMode() ? 'العودة للبنك' : 'العودة للمواد'}</button>
